@@ -1,29 +1,33 @@
 // Swiper
 var swiper = new Swiper(".mySwiper", {
-      spaceBetween: 30,
-      centeredSlides: true,
-      autoplay: {
+    spaceBetween: 30,
+    centeredSlides: true,
+    autoplay: {
         delay: 2500,
         disableOnInteraction: false,
-      },
-      pagination: {
+    },
+    pagination: {
         el: ".swiper-pagination",
         clickable: true,
-      },
-    });
-    // Menu Open Close
+    },
+});
+
+// Menu Open Close
 let menu = document.querySelector('.menu-icon');
 let navbar = document.querySelector('.navbar');
 
 menu.onclick = () => {
     menu.classList.toggle("move");
-    navbar.classList.toggle("open-menu")
+    navbar.classList.toggle("open-menu");
 };
+
 // Close Menu On Scroll
 window.onscroll = () => {
     menu.classList.remove("move");
     navbar.classList.remove("open-menu");
 };
+
+// ScrollReveal
 const animate = ScrollReveal({
     origin: 'top',
     distance: '60px',
@@ -35,3 +39,48 @@ animate.reveal(".nav");
 animate.reveal(".home-text", { origin: "left" });
 animate.reveal(".home-img", { origin: "bottom" });
 animate.reveal(".ser-box, .product-box, .team-box, .book-data", { interval: 100 });
+
+// Dark Mode
+const themeBtn = document.querySelector('#theme-toggle');
+const themeIcon = themeBtn.querySelector('i');
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeIcon.className = theme === 'dark' ? 'bx bx-sun' : 'bx bx-moon';
+}
+
+let currentTheme = localStorage.getItem('theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+applyTheme(currentTheme);
+
+themeBtn.onclick = () => {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    applyTheme(currentTheme);
+    localStorage.setItem('theme', currentTheme);
+};
+
+// Cart Counter
+const cartCount = document.querySelector('.cart-count');
+let count = Number(localStorage.getItem('cart')) || 0;
+cartCount.textContent = count;
+
+document.querySelectorAll('.product-info .bx').forEach(btn => {
+    btn.addEventListener('click', () => {
+        count++;
+        cartCount.textContent = count;
+        localStorage.setItem('cart', count);
+        cartCount.classList.remove('bump');
+        void cartCount.offsetWidth; // relance l'animation
+        cartCount.classList.add('bump');
+    });
+});
+
+// Booking Form
+const bookForm = document.querySelector('#book-form');
+const bookMessage = document.querySelector('#book-message');
+
+bookForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    bookMessage.textContent = 'Thank you! We will contact you shortly to confirm your booking.';
+    bookForm.reset();
+});
