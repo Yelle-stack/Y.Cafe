@@ -3,7 +3,8 @@
 A modern and responsive coffee shop landing page built using **HTML**, **CSS**, and **JavaScript**.  
 It features smooth animations, a Swiper.js review carousel, and mobile-friendly navigation.
 
-![image alt](https://github.com/Yelle-stack/Y.Cafe/blob/e569f712b515c83786388b572d58ed3116c8624c/portfolio2.png)
+![Y.Cafe preview](portfolioycafe.png)
+
 ## Features
 - Responsive design for all screen sizes  
 - Animated sections with ScrollReveal  
@@ -11,6 +12,8 @@ It features smooth animations, a Swiper.js review carousel, and mobile-friendly 
 - Swiper-based customer reviews  
 - Mobile menu toggle animation  
 - Simple booking form
+- Dark mode with saved preference
+- Cart counter on product buttons
 
 ## 🛠️Technologies Used
 - HTML5  
