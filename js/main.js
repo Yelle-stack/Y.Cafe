@@ -59,21 +59,113 @@ themeBtn.onclick = () => {
     localStorage.setItem('theme', currentTheme);
 };
 
-// Cart Counter
+// Cart
 const cartCount = document.querySelector('.cart-count');
-let count = Number(localStorage.getItem('cart')) || 0;
-cartCount.textContent = count;
+const cartPanel = document.querySelector('.cart-panel');
+const cartOverlay = document.querySelector('.cart-overlay');
+const cartItemsEl = document.querySelector('.cart-items');
+const cartTotalEl = document.querySelector('#cart-total');
 
-document.querySelectorAll('.product-info .bx').forEach(btn => {
-    btn.addEventListener('click', () => {
-        count++;
-        cartCount.textContent = count;
-        localStorage.setItem('cart', count);
+let cart = [];
+try {
+    cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+} catch (e) {
+    cart = [];
+}
+
+function saveCart() {
+    localStorage.setItem('cartItems', JSON.stringify(cart));
+}
+
+function renderCart() {
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    cartCount.textContent = totalQty;
+    cartTotalEl.textContent = '$' + total;
+
+    if (!cart.length) {
+        cartItemsEl.innerHTML = '<p class="cart-empty">Your cart is empty. Add a coffee from the products section.</p>';
+        return;
+    }
+
+    cartItemsEl.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+            <img src="${item.img}" alt="">
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <span>$${item.price}</span>
+            </div>
+            <div class="cart-qty">
+                <button data-action="minus" data-index="${i}" aria-label="Decrease quantity">-</button>
+                <span>${item.qty}</span>
+                <button data-action="plus" data-index="${i}" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="cart-remove" data-action="remove" data-index="${i}" aria-label="Remove ${item.name}">
+                <i class='bx bx-trash'></i>
+            </button>
+        </div>
+    `).join('');
+}
+
+// Add to cart
+document.querySelectorAll('.product-box').forEach(box => {
+    box.querySelector('.product-info .bx').addEventListener('click', () => {
+        const name = box.querySelector('h2').textContent.trim();
+        const price = Number(box.querySelector('.product-info span').textContent.replace(/[^0-9.]/g, ''));
+        const img = box.querySelector('img').getAttribute('src');
+
+        const found = cart.find(item => item.name === name);
+        if (found) {
+            found.qty++;
+        } else {
+            cart.push({ name, price, img, qty: 1 });
+        }
+        saveCart();
+        renderCart();
+
         cartCount.classList.remove('bump');
         void cartCount.offsetWidth; // relance l'animation
         cartCount.classList.add('bump');
     });
 });
+
+// Plus, minus, remove
+cartItemsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const i = Number(btn.dataset.index);
+
+    if (btn.dataset.action === 'plus') cart[i].qty++;
+    if (btn.dataset.action === 'minus') cart[i].qty--;
+    if (btn.dataset.action === 'remove' || cart[i].qty <= 0) cart.splice(i, 1);
+
+    saveCart();
+    renderCart();
+});
+
+// Clear cart
+document.querySelector('#cart-clear').onclick = () => {
+    cart = [];
+    saveCart();
+    renderCart();
+};
+
+// Open / close panel
+function toggleCart(open) {
+    cartPanel.classList.toggle('open', open);
+    cartOverlay.classList.toggle('open', open);
+}
+document.querySelector('#cart-open').addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleCart(true);
+});
+document.querySelector('#cart-close').onclick = () => toggleCart(false);
+cartOverlay.onclick = () => toggleCart(false);
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleCart(false);
+});
+
+renderCart();
 
 // Booking Form
 const bookForm = document.querySelector('#book-form');
