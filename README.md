@@ -14,6 +14,7 @@ It features smooth animations, a Swiper.js review carousel, and mobile-friendly 
 - Simple booking form
 - Dark mode with saved preference
 - Cart counter on product buttons
+- Cart panel with quantities and total
 
 ## 🛠️Technologies Used
 - HTML5  
