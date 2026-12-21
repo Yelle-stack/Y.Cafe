@@ -31,7 +31,10 @@
                 <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode">
                     <i class='bx bx-moon'></i>
                 </button>
-                <a href="#" aria-label="Account"><i class='bx bx-user'></i></a>
+                <a href="#" class="user-link" id="user-open" aria-label="Open account">
+                    <i class='bx bx-user'></i>
+                    <span class="user-initial"></span>
+                </a>
                 <a href="#" class="cart-link" id="cart-open" aria-label="Open cart">
                     <i class='bx bx-shopping-bag'></i>
                     <span class="cart-count">0</span>
@@ -315,6 +318,28 @@
                 <strong id="cart-total">$0</strong>
             </div>
             <button id="cart-clear" class="cart-clear">Clear cart</button>
+        </div>
+    </aside>
+
+    <!-- Account Panel -->
+    <aside class="cart-panel account-panel" aria-label="My account">
+        <div class="cart-head">
+            <h3>My account</h3>
+            <button id="account-close" aria-label="Close account"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="account-body">
+            <form id="signin-form" class="signin-form">
+                <label for="name-input">Your first name</label>
+                <input type="text" id="name-input" maxlength="20" placeholder="e.g. Jelena" autocomplete="given-name" required>
+                <button type="submit" class="account-btn">Sign in</button>
+                <p class="account-note">Demo sign-in: only your first name is saved, in this browser. No password needed.</p>
+            </form>
+            <div id="welcome" class="welcome" hidden>
+                <p>Hi, <strong id="welcome-name"></strong>!</p>
+                <button id="signout" class="cart-clear">Sign out</button>
+            </div>
+            <h4 class="fav-title">My favorites</h4>
+            <div class="fav-items"></div>
         </div>
     </aside>
 
